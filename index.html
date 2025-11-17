@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Revolution in Digital Marketing | Trouve Marketing</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Three.js for the interactive header effect -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Custom Configuration for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-indigo': '#3730a3', // Deeper Indigo
+                        'secondary-orange': '#f97316', // Vibrant Orange (Replaced Teal)
+                        'background-gray': '#fefcfc', // Near-white background
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefcfc; /* background-gray */
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Keyframe for the subtle depth/fade-in effect */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 20px, 0);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+        }
+
+        /* Utility class for elements that should animate on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            animation: none;
+        }
+
+        /* Specific styling for the hero text gradient - NOW USING INDIGO AND ORANGE */
+        .hero-title {
+            background-image: linear-gradient(to right, #3730a3, #f97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Styling for cards */
+        .card-hover-effect {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 0.75rem; /* rounded-xl */
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px) scale(1.01);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.15), 0 4px 6px -2px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Active state for top navigation - NOW ORANGE */
+        .top-nav-link {
+            transition: all 0.2s ease;
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+        .top-nav-link.active {
+            color: #f97316; /* secondary-orange */
+            font-weight: 600;
+            border-bottom-color: #f97316;
+        }
+
+        /* Hero Card Styling for 3D effect */
+        #hero-card {
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out;
+            will-change: transform;
+            perspective: 1000px;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Standard Header (Full Width Navigation/Title) -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <h1 class="text-xl font-bold text-primary-indigo">Digital Marketing Hub | Trouve Marketing Solutions</h1>
+                <nav class="space-x-8 text-sm font-medium hidden sm:block">
+                    <a id="nav-hero" href="#hero-section" class="top-nav-link text-gray-600 hover:text-secondary-orange">Home</a>
+                    <a id="nav-what-is-pb" href="#what-is-pb" class="top-nav-link text-gray-600 hover:text-secondary-orange">Definition</a>
+                    <a id="nav-pillars" href="#pillars" class="top-nav-link text-gray-600 hover:text-secondary-orange">Core Tech</a>
+                    <a id="nav-article" href="#article" class="top-nav-link text-gray-600 hover:text-secondary-orange">Metrics</a>
+                    <a id="nav-ai-branding" href="#ai-branding" class="top-nav-link text-gray-600 hover:text-secondary-orange">Applications</a>
+                    <a id="nav-ethics" href="#ethics" class="top-nav-link text-gray-600 hover:text-secondary-orange">Challenges</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="w-full">
+
+        <!-- Hero Section -->
+        <section id="hero-section" class="relative pt-20 pb-28 bg-background-gray overflow-hidden">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                
+                <!-- This div is for the 3D effect -->
+                <div id="hero-card" class="bg-white rounded-xl shadow-2xl p-8 md:p-12 transform-gpu">
+                    <p class="text-sm font-semibold uppercase tracking-wider text-secondary-orange mb-4 animate-on-scroll" data-delay="0.1">The AI Revolution in Digital Marketing</p>
+                    <h2 class="text-5xl md:text-7xl font-extrabold mb-6 hero-title animate-on-scroll" data-delay="0.2">
+                        Intelligent Marketing: Redefining Ad Campaigns
+                    </h2>
+                    <h3 class="text-xl font-light text-gray-700 max-w-3xl mx-auto animate-on-scroll" data-delay="0.3">
+                        Leveraging AI for Hyper-Personalization, Predictive Analytics, and Superior Return on Investment (ROI).
+                    </h3>
+                    <div class="mt-8 flex justify-center space-x-4 animate-on-scroll" data-delay="0.4">
+                        <a href="#what-is-pb" class="px-8 py-3 border border-transparent text-base font-medium rounded-full shadow-xl text-white bg-primary-indigo hover:bg-indigo-700 transition duration-300 transform hover:scale-105">
+                            Explore the Strategy
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- What is AI Marketing? (Comparison Section) - Content inspired by PDF Page 2 -->
+        <section id="what-is-pb" class="py-20 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-12 animate-on-scroll">
+                    What is AI Marketing, Really?
+                </h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Traditional View Card -->
+                    <div class="card-hover-effect p-8 bg-background-gray rounded-xl border-t-4 border-gray-400 animate-on-scroll" data-delay="0.5">
+                        <div class="text-3xl text-gray-500 mb-4">
+                            <!-- SVG Icon: Gear (Manual) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a2 2 0 0 1 2-2v-.09a1.65 1.65 0 0 0 1-1.51 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H15a2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V12a2 2 0 0 1 2 2 2 2 0 0 1-2 2z"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-600 mb-4">Traditional Marketing (Manual)</h3>
+                        <p class="text-gray-700 mb-6">The "manual" way. Marketers use data to create broad segments and campaigns, often based on historical data and generalized behavioral assumptions.</p>
+                        <ul class="space-y-3 text-gray-600 list-disc pl-5">
+                            <li>Reactive: Campaign adjustment only after performance review (A/B testing).</li>
+                            <li>Broad Targeting: Targets large demographics (e.g., "Millennial Women, 25-35").</li>
+                        </ul>
+                    </div>
+                    <!-- Modern View Card -->
+                    <div class="card-hover-effect p-8 bg-background-gray rounded-xl border-t-4 border-secondary-orange animate-on-scroll" data-delay="0.6">
+                        <div class="text-3xl text-secondary-orange mb-4">
+                            <!-- SVG Icon: Brain (Intelligent) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18a6 6 0 0 0 0-12v12zM12 18a6 6 0 0 1 0-12"/><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-secondary-orange mb-4">AI-Powered Marketing (Intelligent)</h3>
+                        <p class="text-gray-700 mb-6">The "intelligent" way. Using AI to analyze data in real-time, predict user behavior, and automate 1-to-1 personalization at scale.</p>
+                        <ul class="space-y-3 text-gray-600 list-disc pl-5">
+                            <li>Predictive: Algorithms forecast outcomes, optimizing before results are finalized.</li>
+                            <li>Hyper-Personalization: Targets an individual based on their unique, real-time context.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Technologies Section - Content inspired by PDF Page 3 -->
+        <section id="pillars" class="py-20 bg-background-gray">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-4 animate-on-scroll">
+                    The Core Technologies Driving AI Marketing
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-12 animate-on-scroll" data-delay="0.7">
+                    These technologies define the capabilities and potential of a modern, data-driven strategy.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Pillar 1: Machine Learning -->
+                    <div class="card-hover-effect p-8 rounded-xl border-2 border-primary-indigo/30 hover:border-primary-indigo transition duration-300 shadow-lg bg-white animate-on-scroll" data-delay="0.8">
+                        <div class="flex justify-center mb-4">
+                            <!-- SVG Icon: Trending Up -->
+                            <svg class="text-primary-indigo" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3 text-gray-800">1. Machine Learning (ML)</h4>
+                        <p class="text-sm text-gray-600">The engine for **predictive modeling**. ML algorithms analyze historical data to forecast consumer behavior, optimize bidding strategies, and score leads for sales teams.</p>
+                    </div>
+
+                    <!-- Pillar 2: NLP & NLG - Updated Hover Color -->
+                    <div class="card-hover-effect p-8 rounded-xl border-2 border-secondary-orange/30 hover:border-secondary-orange transition duration-300 shadow-lg bg-white animate-on-scroll" data-delay="0.9">
+                        <div class="flex justify-center mb-4">
+                            <!-- SVG Icon: Message Circle - Updated Color -->
+                            <svg class="text-secondary-orange" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3 text-gray-800">2. Language Models (NLP & NLG)</h4>
+                        <p class="text-sm text-gray-600">The tool for **dynamic content**. NLP understands human inquiries (AI Chatbots), while NLG generates dynamic, personalized ad copy and descriptions at scale.</p>
+                    </div>
+
+                    <!-- Pillar 3: Deep Learning -->
+                    <div class="card-hover-effect p-8 rounded-xl border-2 border-primary-indigo/30 hover:border-primary-indigo transition duration-300 shadow-lg bg-white animate-on-scroll" data-delay="1.0">
+                        <div class="flex justify-center mb-4">
+                            <!-- SVG Icon: Layers -->
+                            <svg class="text-primary-indigo" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                        </div>
+                        <h4 class="text-2xl font-bold mb-3 text-gray-800">3. Deep Learning (DL)</h4>
+                        <p class="text-sm text-gray-600">A subset of ML processing vast, **unstructured data** (images, video). Key for advanced audience segmentation, image recognition, and real-time sentiment analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Article Section - Focus on Value Metrics (Inspired by PDF Page 10) -->
+        <section id="article" class="py-20 bg-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-background-gray p-8 md:p-12 rounded-xl shadow-2xl animate-on-scroll" data-delay="1.1">
+                    <p class="text-sm font-semibold uppercase tracking-wider text-secondary-orange mb-2">Deep Dive</p>
+                    <h2 class="text-4xl font-extrabold text-gray-900 mb-6">From Vanity to Value: Focusing on Bottom-Line Metrics</h2>
+                    <div class="prose max-w-none text-gray-700 space-y-6">
+                        <p class="text-xl leading-relaxed border-l-4 border-secondary-orange pl-4 italic">"AI helps us stop focusing on 'vanity metrics' (like impressions) and concentrate on bottom-line metrics that directly impact revenue."</p>
+                        <p>The true power of AI in marketing lies not in generating more clicks, but in generating better business outcomes. By processing huge, multi-channel datasets, AI can calculate the actual long-term value of your marketing efforts, moving beyond surface-level engagement.</p>
+                        <p>For example, instead of tracking simple Cost Per Click (CPC), AI helps quantify the full **Customer Lifetime Value (CLV)**—the projected total revenue a customer will generate. It also enables sophisticated **Marketing Attribution**, accurately crediting the right touchpoints for conversions across complex user journeys.</p>
+                        <p class="font-bold text-primary-indigo">AI's goal is to optimize for revenue and retention, specifically by targeting high-CLV segments and predicting churn before it occurs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Applications Section (AI) - Content inspired by PDF Pages 8 & 9 -->
+        <section id="ai-branding" class="py-20 bg-primary-indigo/5">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-gray-900 text-center mb-16 animate-on-scroll">
+                    Key AI Applications in Digital Advertising
+                </h2>
+
+                <div class="space-y-16">
+                    <!-- Application 1: SEO/Content Optimization -->
+                    <div class="flex flex-col lg:flex-row card-hover-effect bg-white overflow-hidden animate-on-scroll" data-delay="1.2">
+                        <div class="lg:w-1/2 p-8 lg:p-10">
+                            <span class="text-sm font-semibold uppercase text-primary-indigo mb-2 block">Content Strategy</span>
+                            <h3 class="text-3xl font-bold text-gray-900 mb-6">Advanced SEO & Content Optimization</h3>
+                            <p class="text-gray-700 mb-6">
+                                AI analyzes search intent, competitor content, and semantic gaps in existing content. It can optimize technical elements and predict search trends before they peak.
+                            </p>
+                            <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start"><span class="text-secondary-orange font-bold mr-2 text-xl">✓</span> Predictive SEO: Forecasts high-value keywords and content topics.</li>
+                                <li class="flex items-start"><span class="text-secondary-orange font-bold mr-2 text-xl">✓</span> Automated Schema: Optimizes technical SEO for SERP features (featured snippets).</li>
+                            </ul>
+                        </div>
+                        <div class="lg:w-1/2 bg-primary-indigo flex items-center justify-center p-8">
+                            <!-- SVG Icon: Search -->
+                            <svg class="text-white w-20 h-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Application 2: Smart Bidding/Programmatic -->
+                    <div class="flex flex-col lg:flex-row-reverse card-hover-effect bg-white overflow-hidden animate-on-scroll" data-delay="1.3">
+                        <div class="lg:w-1/2 p-8 lg:p-10">
+                            <span class="text-sm font-semibold uppercase text-primary-indigo mb-2 block">Programmatic Ad Buying</span>
+                            <h3 class="text-3xl font-bold text-gray-900 mb-6">Programmatic Smart Bidding</h3>
+                            <p class="text-gray-700 mb-6">
+                                AI algorithms bid on ad inventory in real-time (RTB), optimizing every single impression for the best possible Return on Ad Spend (ROAS).
+                            </p>
+                            <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start"><span class="text-secondary-orange font-bold mr-2 text-xl">✓</span> Real-Time Bidding: Bids and optimizes ad delivery in milliseconds.</li>
+                                <li class="flex items-start"><span class="text-secondary-orange font-bold mr-2 text-xl">✓</span> ROAS Focus: Prioritizes profitable conversions over volume or simple clicks.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:w-1/2 bg-secondary-orange flex items-center justify-center p-8">
+                            <!-- SVG Icon: Dollar Sign/Money - Updated Background Color -->
+                            <svg class="text-white w-20 h-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- Application 3: Predictive Lead Scoring -->
+                    <div class="flex flex-col lg:flex-row card-hover-effect bg-white overflow-hidden animate-on-scroll" data-delay="1.4">
+                        <div class="lg:w-1/2 p-8 lg:p-10">
+                            <span class="text-sm font-semibold uppercase text-primary-indigo mb-2 block">Sales Efficiency</span>
+                            <h3 class="text-3xl font-bold text-gray-900 mb-6">Predictive Lead Scoring & Chatbots</h3>
+                            <p class="text-gray-700 mb-6">
+                                AI assigns a precise value to every lead based on hundreds of factors, ensuring sales teams focus only on high-probability prospects. Chatbots handle 80%+ of common inquiries.
+                            </p>
+                            <ul class="space-y-3 text-gray-600">
+                                <li class="flex items-start"><span class="text-secondary-orange font-bold mr-2 text-xl">✓</span> High-Probability Focus: Scores leads accurately for faster pipeline movement.</li>
+                                <li class="flex items-start"><span class="text-secondary-orange font-bold mr-2 text-xl">✓</span> 24/7 Support: AI Chatbots improve customer satisfaction and reduce support costs.</li>
+                            </ul>
+                        </div>
+                        <div class="lg:w-1/2 bg-primary-indigo flex items-center justify-center p-8">
+                            <!-- SVG Icon: Users/Connections -->
+                            <svg class="text-white w-20 h-20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ethical Challenges Section -->
+        <section id="ethics" class="py-20 bg-background-gray">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-8 animate-on-scroll">
+                    The New Challenges: Governance and Trust
+                </h2>
+                <p class="text-lg text-gray-600 max-w-4xl mx-auto animate-on-scroll" data-delay="1.5">
+                    Strategic, ethical use of AI is the competitive edge. Misuse risks reputation and compliance.
+                </p>
+
+                <div class="mt-10 grid md:grid-cols-3 gap-6">
+                    <!-- Updated text color for errors/warnings to red for better visibility, keeping the orange for accents -->
+                    <div class="card-hover-effect p-6 bg-white rounded-xl text-left animate-on-scroll" data-delay="1.6">
+                        <span class="font-bold text-red-600 text-xl block mb-2">Algorithmic Bias:</span>
+                        <p class="text-sm text-gray-600">AI models are only as good as the data they are trained on. Marketers must actively audit systems to prevent discriminatory or inaccurate targeting based on biased historical data.</p>
+                    </div>
+                    <div class="card-hover-effect p-6 bg-white rounded-xl text-left animate-on-scroll" data-delay="1.7">
+                        <span class="font-bold text-red-600 text-xl block mb-2">Ethical Data Use:</span>
+                        <p class="text-sm text-gray-600">Transparency is paramount. Brands must clearly communicate how AI is leveraging user data for personalization, maintaining consumer trust and adhering to privacy regulations.</p>
+                    </div>
+                    <div class="card-hover-effect p-6 bg-white rounded-xl text-left animate-on-scroll" data-delay="1.8">
+                        <span class="font-bold text-red-600 text-xl block mb-2">Maintaining the Human Touch:</span>
+                        <p class="text-sm text-gray-600">While automation handles execution, strategic planning, creative direction, and empathetic communication still require human expertise to truly connect with customers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future & Call to Action -->
+        <section id="future" class="py-20 bg-primary-indigo">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-5xl font-extrabold text-white mb-6 animate-on-scroll">
+                    Accelerate Your Marketing Engine
+                </h2>
+                <p class="text-xl text-indigo-200 max-w-3xl mx-auto mb-16 animate-on-scroll" data-delay="1.9">
+                    Partner with Trouve Marketing Solutions to leverage predictive analytics and hyper-personalization for measurable, profitable growth.
+                </p>
+                <a href="#" class="inline-block px-12 py-4 border border-transparent text-xl font-medium rounded-full shadow-2xl text-primary-indigo bg-white hover:bg-gray-100 transition duration-500 transform hover:scale-105 animate-on-scroll" data-delay="2.0">
+                    Contact Our AI Strategy Team
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-6">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            &copy; 2025 Digital Marketing Hub, a Trouve Marketing Solutions initiative. Empowering intelligent growth.
+        </div>
+    </footer>
+
+    <!-- JavaScript for Active Nav, Scroll Animation, and 3D Effect -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- 1. Scroll Animation (Depth Effect) ---
+            const animElements = document.querySelectorAll('.animate-on-scroll');
+            const animObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const delay = parseFloat(entry.target.getAttribute('data-delay') || 0.1) * 1000;
+                        setTimeout(() => {
+                            entry.target.style.animation = `fadeInUp 0.8s ease-out forwards`;
+                        }, delay);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                rootMargin: '0px',
+                threshold: 0.1
+            });
+            animElements.forEach(el => animObserver.observe(el));
+
+            // --- 2. Top Nav Active State Logic (Interactive) ---
+            const sections = document.querySelectorAll('main > section');
+            const navLinks = document.querySelectorAll('.top-nav-link');
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                let current = '';
+
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Use a higher threshold for activation
+                        if (entry.intersectionRatio > 0.4) {
+                             current = entry.target.id;
+                        }
+                    }
+                });
+
+                // Default to hero section if near the top
+                if (current === '' && window.scrollY < 400) {
+                     current = 'hero-section';
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    // Map the generic IDs to the new nav IDs
+                    let navIdMap = {
+                        'hero-section': 'nav-hero',
+                        'what-is-pb': 'nav-what-is-pb',
+                        'pillars': 'nav-pillars',
+                        'article': 'nav-article',
+                        'ai-branding': 'nav-ai-branding',
+                        'ethics': 'nav-ethics'
+                    };
+
+                    if (link.id === navIdMap[current]) {
+                        link.classList.add('active');
+                    }
+                });
+
+            }, {
+                rootMargin: '-50% 0px -49% 0px',
+                threshold: [0.3, 0.7]
+            });
+
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+            // Ensure initial state is correct for the first link
+            document.getElementById('nav-hero').classList.add('active');
+
+
+            // --- 3. Interactive 3D Hero Card Tilt Effect ---
+            const heroCard = document.getElementById('hero-card');
+            const maxTilt = 4; // Max rotation angle in degrees
+
+            if (heroCard) {
+                // Get the center position of the card once
+                const rect = heroCard.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2 + window.scrollY;
+
+                window.addEventListener('mousemove', (e) => {
+                    // Calculate mouse position relative to the center of the card
+                    const x = e.clientX - centerX;
+                    const y = e.clientY - (centerY - window.scrollY);
+
+                    // Normalize to a range of -1 to 1 based on card size
+                    const tiltY = (x / rect.width) * 2;
+                    const tiltX = (y / rect.height) * 2;
+
+                    // Apply rotation, inverting X tilt for a natural "lifting" effect
+                    const rotateX = -tiltX * maxTilt;
+                    const rotateY = tiltY * maxTilt;
+
+                    heroCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.01)`;
+                });
+
+                // Reset tilt on mouse leave
+                heroCard.addEventListener('mouseleave', () => {
+                    heroCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1.0)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
